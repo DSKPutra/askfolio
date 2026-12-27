@@ -26,7 +26,7 @@ jobs:
         with: { node-version: '24', cache: npm }
       - run: npm ci
       - name: Build the original datasets (needed for series junctions and cross-checks)
-        run: npm run data:fetch && npm run data:verify && npm run data:extract && npm run data:build
+        run: npm run data:all
       - name: Fetch enabled sources (append-only snapshots)
         run: npm run live:fetch
       - name: Validate (§4) and build public/data/live
@@ -48,11 +48,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- data/live docs/live-data; then echo "No new live data."; exit 0; fi
-          BRANCH="live-data/$(date -u +%Y%m%d)"
+          BRANCH="live-data/update" # one rolling branch: daily runs update the same PR instead of stacking dated PRs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
           git add data/live docs/live-data
           git commit -m "chore(live-data): snapshots $(date -u +%Y-%m-%d)"
-          git push -u origin "$BRANCH"
-          gh pr create --base main --head "$BRANCH" --title "chore(live-data): $(date -u +%Y-%m-%d)" --body-file docs/live-data/REPORT.md
+          git fetch origin "$BRANCH" 2>/dev/null && git push --force-with-lease="$BRANCH:$(git rev-parse FETCH_HEAD)" origin "$BRANCH" || git push -u origin "$BRANCH" # reset the rolling branch from main each run
+          gh pr create --base main --head "$BRANCH" --title "chore(live-data): $(date -u +%Y-%m-%d)" --body-file docs/live-data/REPORT.md || gh pr edit "$BRANCH" --title "chore(live-data): $(date -u +%Y-%m-%d)" --body-file docs/live-data/REPORT.md # update the existing rolling PR

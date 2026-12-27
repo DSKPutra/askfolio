@@ -11,6 +11,42 @@
       "bytes": 186589,
       "source_id": "worldbank",
       "retrieved_at": "2026-10-24T13:46:06.690Z"
+    },
+    "data/live/ecb/2026-11-27.json": {
+      "sha256": "5098f4dcbe1896803eb4c7e8268711c814b7a55503978e569509b0664b151d57",
+      "bytes": 29518,
+      "source_id": "ecb",
+      "retrieved_at": "2026-11-27T05:19:54.087Z"
+    },
+    "data/live/worldbank/2026-11-27.json": {
+      "sha256": "38312750b6b17149f1a43db392a5bbfec6b34dd1a49f22ebd22b360dd46a2dcd",
+      "bytes": 186589,
+      "source_id": "worldbank",
+      "retrieved_at": "2026-11-27T05:19:54.849Z"
+    },
+    "data/live/ecb/2026-12-24.json": {
+      "sha256": "8323bb4cabafa299cffe45565b4d4b5828b52771868b83b73d9a257ca52def35",
+      "bytes": 34378,
+      "source_id": "ecb",
+      "retrieved_at": "2026-12-24T03:42:43.493Z"
+    },
+    "data/live/worldbank/2026-12-24.json": {
+      "sha256": "d7872e188b658b3adda8518e8f3173b29d62dcbe1ec6b93eb8818107dc70e2ef",
+      "bytes": 186584,
+      "source_id": "worldbank",
+      "retrieved_at": "2026-12-24T03:42:43.598Z"
+    },
+    "data/live/ecb/2026-12-25.json": {
+      "sha256": "574e33a60e844537ead65610ca1e6550590e43063821d7620b126834c886ab30",
+      "bytes": 34634,
+      "source_id": "ecb",
+      "retrieved_at": "2026-12-25T03:22:26.428Z"
+    },
+    "data/live/worldbank/2026-12-25.json": {
+      "sha256": "db850406509e4f6ae31cf01111d96429e44d140e5acd25f8be9a2acda1c3a480",
+      "bytes": 186584,
+      "source_id": "worldbank",
+      "retrieved_at": "2026-12-25T03:22:26.515Z"
     }
   }
 }

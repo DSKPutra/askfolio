@@ -20,6 +20,9 @@ jobs:
       CHAT_MODE: mock
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Gitleaks scans <base>^..<head>; a shallow clone cannot resolve that range
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -30,10 +33,7 @@ jobs:
         with:
           path: data/inputs
           key: inputs-${{ hashFiles('kit/manifest/input_files_manifest.json') }}
-      - run: npm run data:fetch
-      - run: npm run data:verify
-      - run: npm run data:extract
-      - run: npm run data:build
+      - run: npm run data:all
       - run: npx playwright install --with-deps chromium firefox webkit
       - name: Gitleaks
         uses: gitleaks/gitleaks-action@v2
@@ -42,7 +42,11 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run verify
       - name: Bundled Vercel function is up to date
-        run: git diff --exit-code api/index.mjs
+        run: |
+          git status --short
+          git diff --stat
+          git diff -- src/config/regulations.lock.json src/config/*.generated.* server/**/*.generated.ts | head -60
+          git diff --quiet api/index.mjs || { echo "api/index.mjs differs from a fresh build: run npm run build:api and commit"; exit 1; }
       - run: npm run lighthouse
       - uses: actions/upload-artifact@v4
         if: always()

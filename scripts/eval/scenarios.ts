@@ -420,6 +420,9 @@ export const SCENARIOS: Record<string, Scenario> = {
   'finlaiwyer-04': sc([call('get_pasal', { doc_id: 'uu-1-2024-ite', nomor: '45A', ayat: 1 }), call('regulation_status', { doc_id: 'uu-1-2024-ite', query: null })], (r) => {
     const x = first(r, 'get_pasal');
     const s = first(r, 'regulation_status');
+  if (!x.pasal || !x.page || !x.text) {
+    return `${x.label}: ${docNo('uu-1-2024-ite')} ${x.ref} - ${x.summary} ${s.penalty_note} (lampiran ${docNo('uu-1-2026-penyesuaian-pidana')} hal. ${(s.uu_1_2026_references as R[]).map((p) => p.page).join(', ')}). Informasi hukum, bukan nasihat hukum.`;
+  }
     return `Menurut ${x.pasal} ayat (1) ${docNo('uu-1-2024-ite')} (hal. ${x.page}): "${x.text}" ${s.penalty_note} (lampiran ${docNo('uu-1-2026-penyesuaian-pidana')} hal. ${(s.uu_1_2026_references as R[]).map((p) => p.page).join(', ')}). Informasi hukum, bukan nasihat hukum.`;
   }),
   'finlaiwyer-05': sc([call('start_flow', { flow_id: 'fin-sengketa-bank', question: null })], (r) => {
