@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '24', cache: npm }
       - run: npm ci
       - name: Resolve version
@@ -42,7 +42,7 @@ jobs:
           sudo dpkg -i sbomqs_2.1.2_amd64.deb
         env: { GH_TOKEN: '${{ github.token }}' }
       - name: Vulnerability scan of the SBOM (osv-scanner)
-        uses: google/osv-scanner-action/osv-scanner-action@v2.6.0
+        uses: google/osv-scanner-action/osv-scanner-action@v2.8.1
         continue-on-error: true # findings must be covered by VEX; the gate below enforces it
         with:
           scan-args: |-

@@ -61,7 +61,11 @@ test('navigation: side menu on desktop, bottom tabs on mobile', async ({ page })
   } else {
     await page.getByRole('navigation', { name: 'Orbit Rail' }).getByRole('link', { name: 'Data' }).click();
     await expect(page).toHaveURL(/\/data$/);
-    await page.getByRole('link', { name: /Kurs Rupiah/ }).first().click();
+    test.setTimeout(90_000); // WebKit: /data cards can render late, then detach on re-render
+    const kurs = page.getByRole('link', { name: /Kurs Rupiah/ }).first();
+    await expect(kurs).toBeVisible({ timeout: 30_000 });
+    await kurs.scrollIntoViewIfNeeded();
+    await expect(async () => { await kurs.click({ timeout: 5_000 }); }).toPass({ timeout: 30_000 });
     await expect(page.getByRole('heading', { level: 1, name: 'Kurs Rupiah' })).toBeVisible();
   }
 });
@@ -69,6 +73,8 @@ test('navigation: side menu on desktop, bottom tabs on mobile', async ({ page })
 test('global search opens a stock detail', async ({ page }) => {
   test.skip(isMobile(page), 'keyboard shortcut is desktop-only');
   await page.goto('/');
+  // The app boots right after the first paint (vite.config.ts bootAfterPaint): wait until it is interactive.
+  await page.locator('main#main').waitFor();
   await page.keyboard.press('Control+k');
   await page.getByRole('combobox').fill('BBCA');
   await page.getByRole('option').filter({ hasText: '· BBCA' }).first().click();
