@@ -61,7 +61,11 @@ test('navigation: side menu on desktop, bottom tabs on mobile', async ({ page })
   } else {
     await page.getByRole('navigation', { name: 'Orbit Rail' }).getByRole('link', { name: 'Data' }).click();
     await expect(page).toHaveURL(/\/data$/);
-    await expect(async () => { await page.getByRole('link', { name: /Kurs Rupiah/ }).first().click({ timeout: 5_000 }); }).toPass({ timeout: 30_000 }); // WebKit: card can detach on re-render mid-click
+    test.setTimeout(90_000); // WebKit: /data cards can render late, then detach on re-render
+    const kurs = page.getByRole('link', { name: /Kurs Rupiah/ }).first();
+    await expect(kurs).toBeVisible({ timeout: 30_000 });
+    await kurs.scrollIntoViewIfNeeded();
+    await expect(async () => { await kurs.click({ timeout: 5_000 }); }).toPass({ timeout: 30_000 });
     await expect(page.getByRole('heading', { level: 1, name: 'Kurs Rupiah' })).toBeVisible();
   }
 });
